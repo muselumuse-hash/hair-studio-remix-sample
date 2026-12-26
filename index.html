@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hair Studio Re:miX｜さくら市櫻野の理容室</title>
+<style>
+  :root {
+    --bg: #faf9f6;
+    --ink: #232323;
+    --sub: #8a857c;
+    --line: #e4e0d6;
+    --accent: #a3854f;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { font-family: "Hiragino Mincho ProN", "Hiragino Mincho Pro", "Yu Mincho", "Noto Serif JP", serif; color: var(--ink); background: var(--bg); line-height: 2.0; -webkit-font-smoothing: antialiased; }
+  .sans { font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Noto Sans JP", sans-serif; }
+
+  /* ---------- hero ---------- */
+  .hero { min-height: 92vh; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 64px 24px 56px; position: relative; }
+  .hero .en-label { font-family: "Hiragino Kaku Gothic ProN", sans-serif; font-size: 11px; letter-spacing: .5em; color: var(--sub); text-transform: uppercase; }
+  .hero h1 { font-size: clamp(56px, 14vw, 110px); font-weight: 400; letter-spacing: .06em; line-height: 1.15; margin: 18px 0 6px; font-family: Georgia, "Hiragino Mincho ProN", serif; }
+  .hero h1 .accent { color: var(--accent); }
+  .hero .ja { font-size: 14px; letter-spacing: .35em; color: var(--ink); }
+  .hero .catch { margin-top: 44px; font-size: clamp(17px, 4.4vw, 22px); line-height: 2.2; letter-spacing: .08em; }
+  .hero .rating { margin-top: 30px; font-size: 12.5px; letter-spacing: .18em; color: var(--sub); }
+  .hero .rating b { color: var(--accent); font-weight: 600; }
+  .hero .scroll { position: absolute; bottom: 26px; left: 50%; transform: translateX(-50%); font-size: 10px; letter-spacing: .4em; color: var(--sub); writing-mode: vertical-rl; }
+  .hero-photo { max-width: 960px; margin: 0 auto; padding: 0 24px; }
+  .hero-photo img { width: 100%; display: block; }
+  .photo-cap { font-size: 10.5px; color: var(--sub); letter-spacing: .15em; text-align: right; margin-top: 6px; font-family: "Hiragino Kaku Gothic ProN", sans-serif; }
+  .full-photo img { width: 100%; display: block; margin-bottom: 26px; }
+  .gallery { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  .gallery figure { margin: 0; }
+  .gallery img { width: 100%; display: block; aspect-ratio: 4/5; object-fit: cover; }
+  .gallery figcaption { font-size: 13px; letter-spacing: .12em; margin-top: 8px; text-align: center; }
+  .gallery figcaption span { display: block; font-size: 10.5px; color: var(--sub); letter-spacing: .25em; font-family: "Hiragino Kaku Gothic ProN", sans-serif; }
+  .v-text { position: absolute; right: 22px; top: 50%; transform: translateY(-50%); writing-mode: vertical-rl; font-size: 12px; letter-spacing: .5em; color: var(--sub); }
+  @media (max-width: 640px) { .v-text { display: none; } }
+
+  /* ---------- sections ---------- */
+  section { max-width: 760px; margin: 0 auto; padding: 84px 24px 10px; }
+  .sec-head { margin-bottom: 38px; }
+  .sec-head .num { font-family: Georgia, serif; font-size: 13px; color: var(--accent); letter-spacing: .3em; }
+  .sec-head h2 { font-size: 24px; font-weight: 500; letter-spacing: .22em; margin-top: 4px; }
+  .sec-head .en { font-family: "Hiragino Kaku Gothic ProN", sans-serif; font-size: 10.5px; letter-spacing: .45em; color: var(--sub); text-transform: uppercase; }
+  .fade { opacity: 0; transform: translateY(18px); transition: opacity .9s ease, transform .9s ease; }
+  .fade.in { opacity: 1; transform: none; }
+
+  .concept p { font-size: 15.5px; letter-spacing: .05em; }
+  .concept p + p { margin-top: 20px; }
+
+  /* ---------- menu ---------- */
+  .menu-list { list-style: none; }
+  .menu-list li { padding: 18px 2px; border-bottom: 1px solid var(--line); }
+  .menu-list .row { display: flex; align-items: baseline; }
+  .menu-list .name { font-size: 16.5px; letter-spacing: .08em; }
+  .menu-list .dots { flex: 1; border-bottom: 1px dotted #c9c3b4; margin: 0 12px; transform: translateY(-4px); }
+  .menu-list .price { font-family: Georgia, serif; font-size: 17px; white-space: nowrap; }
+  .menu-list .desc { font-size: 12.5px; color: var(--sub); letter-spacing: .04em; margin-top: 2px; line-height: 1.7; }
+  .menu-note { font-size: 12px; color: var(--sub); margin-top: 14px; letter-spacing: .04em; }
+
+  /* ---------- stylist ---------- */
+  .stylist { text-align: center; padding: 10px 0 4px; }
+  .stylist .avatar { width: 92px; height: 92px; border-radius: 50%; margin: 0 auto 18px; display: flex; align-items: center; justify-content: center; border: 1px solid var(--accent); color: var(--accent); font-size: 30px; font-family: Georgia, serif; }
+  .stylist .name { font-size: 20px; letter-spacing: .3em; }
+  .stylist .role { font-size: 11px; letter-spacing: .35em; color: var(--sub); margin: 6px 0 16px; font-family: "Hiragino Kaku Gothic ProN", sans-serif; }
+  .stylist p { font-size: 14.5px; max-width: 520px; margin: 0 auto; }
+
+  /* ---------- instagram ---------- */
+  .ig { text-align: center; border: 1px solid var(--line); padding: 34px 20px; margin-top: 6px; }
+  .ig .en { font-family: "Hiragino Kaku Gothic ProN", sans-serif; font-size: 10.5px; letter-spacing: .45em; color: var(--sub); }
+  .ig a { display: inline-block; margin-top: 10px; color: var(--ink); text-decoration: none; font-size: 17px; letter-spacing: .1em; border-bottom: 1px solid var(--accent); padding-bottom: 2px; }
+  .ig p { font-size: 12.5px; color: var(--sub); margin-top: 10px; }
+
+  /* ---------- info ---------- */
+  .info-table { width: 100%; border-collapse: collapse; font-size: 15px; }
+  .info-table th { text-align: left; font-weight: 500; letter-spacing: .2em; padding: 14px 16px 14px 0; border-bottom: 1px solid var(--line); white-space: nowrap; vertical-align: top; width: 110px; }
+  .info-table td { padding: 14px 0; border-bottom: 1px solid var(--line); letter-spacing: .05em; }
+  .info-table a { color: var(--ink); }
+  .map-link { display: inline-block; margin-top: 22px; font-size: 13px; letter-spacing: .2em; color: var(--accent); text-decoration: none; border: 1px solid var(--accent); padding: 10px 28px; }
+
+  /* ---------- reservation ---------- */
+  .cal-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; }
+  @media (max-width: 640px) { .cal-wrap { grid-template-columns: 1fr; } }
+  .cal h3 { font-size: 15px; letter-spacing: .2em; text-align: center; margin-bottom: 10px; font-weight: 500; }
+  .cal table { width: 100%; border-collapse: collapse; font-family: "Hiragino Kaku Gothic ProN", sans-serif; font-size: 12.5px; }
+  .cal th { color: var(--sub); font-weight: 500; padding: 4px 0; font-size: 11px; }
+  .cal th.sun { color: #b0563f; }
+  .cal td { text-align: center; padding: 3px 0; width: 14.28%; }
+  .cal .day { display: block; font-size: 12.5px; line-height: 1.3; }
+  .cal .mark { display: block; font-size: 12px; line-height: 1.3; }
+  .cal .ok { color: var(--accent); }
+  .cal .few { color: #c98a2d; }
+  .cal .ng { color: #c9c3b4; }
+  .cal td.past { opacity: .35; }
+  .cal td.closed { background: #f1eee6; }
+  .cal td.pickable { cursor: pointer; }
+  .cal td.pickable:hover .day { text-decoration: underline; }
+  .cal td.selected { outline: 1.5px solid var(--accent); outline-offset: -1.5px; }
+  .legend { font-size: 11.5px; color: var(--sub); margin-top: 12px; letter-spacing: .08em; font-family: "Hiragino Kaku Gothic ProN", sans-serif; }
+  .form { margin-top: 40px; border: 1px solid var(--line); padding: 30px 26px; background: #fff; }
+  .form label { display: block; font-size: 12.5px; letter-spacing: .15em; margin: 18px 0 6px; font-family: "Hiragino Kaku Gothic ProN", sans-serif; }
+  .form label:first-child { margin-top: 0; }
+  .form input, .form select, .form textarea { width: 100%; font-size: 15.5px; padding: 11px 12px; border: 1px solid var(--line); background: var(--bg); font-family: "Hiragino Kaku Gothic ProN", sans-serif; color: var(--ink); border-radius: 0; }
+  .form .two { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  @media (max-width: 640px) { .form .two { grid-template-columns: 1fr; } }
+  .form button { display: block; width: 100%; margin-top: 26px; background: var(--ink); color: #fff; border: none; font-size: 15.5px; letter-spacing: .25em; padding: 15px; cursor: pointer; font-family: "Hiragino Kaku Gothic ProN", sans-serif; }
+  .form .done { display: none; margin-top: 20px; text-align: center; font-size: 14.5px; color: var(--accent); letter-spacing: .08em; }
+  .form-note { font-size: 11.5px; color: var(--sub); margin-top: 12px; letter-spacing: .05em; }
+  .line-block { text-align: center; margin: 4px 0 34px; }
+  .line-btn { display: inline-block; background: #06c755; color: #fff; text-decoration: none; font-family: "Hiragino Kaku Gothic ProN", sans-serif; font-weight: 600; font-size: 15.5px; letter-spacing: .12em; padding: 14px 42px; border-radius: 999px; box-shadow: 0 4px 14px rgba(6,199,85,.25); }
+  .line-block p { font-size: 12.5px; color: var(--sub); margin-top: 10px; letter-spacing: .06em; }
+  .map-embed { margin-top: 24px; }
+  .map-embed iframe { width: 100%; height: 320px; border: 0; display: block; filter: grayscale(.35); }
+
+  footer { text-align: center; padding: 70px 16px 120px; }
+  footer .logo { font-family: Georgia, serif; font-size: 20px; letter-spacing: .1em; }
+  footer p { font-size: 11px; color: var(--sub); letter-spacing: .2em; margin-top: 8px; }
+
+  /* ---------- sticky cta ---------- */
+  .cta-bar { position: fixed; left: 0; right: 0; bottom: 0; display: flex; background: rgba(250,249,246,.92); backdrop-filter: blur(8px); border-top: 1px solid var(--line); z-index: 10; }
+  .cta-bar a { flex: 1; text-align: center; padding: 13px 6px 11px; text-decoration: none; color: var(--ink); font-family: "Hiragino Kaku Gothic ProN", sans-serif; }
+  .cta-bar a .big { display: block; font-size: 14.5px; font-weight: 600; letter-spacing: .12em; }
+  .cta-bar a .small { display: block; font-size: 9.5px; letter-spacing: .3em; color: var(--sub); }
+  .cta-bar a.tel { background: var(--ink); color: #fff; }
+  .cta-bar a.tel .small { color: #bdb7a9; }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="en-label">Hair Studio — Sakura, Tochigi</div>
+  <h1>Re<span class="accent">:</span>miX</h1>
+  <div class="ja">ヘアスタジオ リミックス</div>
+  <p class="catch">いつもの毎日を、少しだけ格好よく。<br>さくら市櫻野の、小さな理容室。</p>
+  <div class="rating sans">GOOGLE RATING <b>★ 5.0</b> — 口コミ3件</div>
+  <div class="v-text">栃木県さくら市櫻野の理容室</div>
+  <div class="scroll sans">SCROLL</div>
+</div>
+
+<div class="hero-photo fade">
+  <img src="images/hero-interior.webp" alt="店内のイメージ">
+  <div class="photo-cap">※店内イメージ写真</div>
+</div>
+
+<section class="concept fade">
+  <div class="sec-head">
+    <div class="num">01</div>
+    <h2>コンセプト</h2>
+    <div class="en">Concept</div>
+  </div>
+  <div class="full-photo">
+    <img src="images/work.webp" alt="施術の様子（イメージ）">
+  </div>
+  <p>Hair Studio Re:miX は、さくら市櫻野にある理容室です。カット、シェービング、カラー。毎日の身だしなみを整える場所として、地域のお客様にご利用いただいています。</p>
+  <p>派手なことはしません。でも、鏡の前で「今日はいい感じだ」と思える仕上がりを、一人ひとりに合わせて丁寧に。初めての方も、お気軽にお電話ください。</p>
+</section>
+
+<section class="fade">
+  <div class="sec-head">
+    <div class="num">02</div>
+    <h2>メニュー</h2>
+    <div class="en">Menu</div>
+  </div>
+  <ul class="menu-list">
+    <li>
+      <div class="row"><span class="name">カット</span><span class="dots"></span><span class="price">¥3,800</span></div>
+      <div class="desc sans">シャンプー込み／約40分</div>
+    </li>
+    <li>
+      <div class="row"><span class="name">カット＋シェービング</span><span class="dots"></span><span class="price">¥4,500</span></div>
+      <div class="desc sans">シャンプー・顔そり込み／約60分</div>
+    </li>
+    <li>
+      <div class="row"><span class="name">シェービング</span><span class="dots"></span><span class="price">¥2,000</span></div>
+      <div class="desc sans">顔そりのみ／約20分</div>
+    </li>
+    <li>
+      <div class="row"><span class="name">カラー</span><span class="dots"></span><span class="price">¥5,500〜</span></div>
+      <div class="desc sans">白髪染め・おしゃれ染め／カット別</div>
+    </li>
+    <li>
+      <div class="row"><span class="name">パーマ</span><span class="dots"></span><span class="price">¥6,500〜</span></div>
+      <div class="desc sans">カット込み</div>
+    </li>
+    <li>
+      <div class="row"><span class="name">キッズカット</span><span class="dots"></span><span class="price">¥2,500</span></div>
+      <div class="desc sans">小学生以下</div>
+    </li>
+  </ul>
+  <p class="menu-note">※料金は目安です。髪の長さ・施術内容により変わります。</p>
+</section>
+
+<section class="fade">
+  <div class="sec-head">
+    <div class="num">03</div>
+    <h2>スタイル</h2>
+    <div class="en">Style</div>
+  </div>
+  <div class="gallery">
+    <figure>
+      <img src="images/style-fade.webp" alt="フェードショートのスタイル写真">
+      <figcaption><span>FADE SHORT</span>フェードショート</figcaption>
+    </figure>
+    <figure>
+      <img src="images/style-wave.webp" alt="大人のウェーブパーマのスタイル写真">
+      <figcaption><span>WAVE PERM</span>大人のウェーブパーマ</figcaption>
+    </figure>
+  </div>
+  <p class="menu-note">※スタイル写真はイメージです。</p>
+</section>
+
+<section class="fade">
+  <div class="sec-head">
+    <div class="num">04</div>
+    <h2>スタイリスト</h2>
+    <div class="en">Stylist</div>
+  </div>
+  <div class="stylist">
+    <div class="avatar">K</div>
+    <div class="name">桑野 哲英</div>
+    <div class="role">OWNER / STYLIST</div>
+    <p>地元では「髪切りランナー」としても知られる、マラソンランナーの店主。走ることも、髪を切ることも、コツコツ続けることが信条です。スポーツの話が好きな方も、ぜひ気軽に声をかけてください。</p>
+  </div>
+</section>
+
+<section class="fade">
+  <div class="sec-head">
+    <div class="num">05</div>
+    <h2>インスタグラム</h2>
+    <div class="en">Instagram</div>
+  </div>
+  <div class="ig">
+    <div class="en">Follow us</div>
+    <a href="https://www.instagram.com/tetsue110311" target="_blank" rel="noopener">@tetsue110311</a>
+    <p>店主の日々と、ランニングの記録。</p>
+  </div>
+</section>
+
+<section class="fade" id="reservation">
+  <div class="sec-head">
+    <div class="num">06</div>
+    <h2>ご予約</h2>
+    <div class="en">Reservation</div>
+  </div>
+  <div class="line-block">
+    <a class="line-btn" href="#" onclick="return false;">LINEで予約する</a>
+    <p>友だち追加して、希望日時を送るだけ。フォームより楽な方はこちら。</p>
+  </div>
+  <div class="cal-wrap">
+    <div class="cal" id="cal1"></div>
+    <div class="cal" id="cal2"></div>
+  </div>
+  <p class="legend">○ 空きあり　△ 残りわずか　× 満席・受付終了　■ 火曜は定休日です。空いている日を押すと、希望日に入ります。</p>
+
+  <form class="form" id="reserveForm">
+    <label>お名前</label>
+    <input type="text" name="name" placeholder="例）山田 太郎" required>
+    <label>電話番号</label>
+    <input type="tel" name="tel" placeholder="例）090-0000-0000" required>
+    <label>メニュー</label>
+    <select name="menu">
+      <option>カット</option>
+      <option>カット＋シェービング</option>
+      <option>シェービング</option>
+      <option>カラー</option>
+      <option>パーマ</option>
+      <option>キッズカット</option>
+      <option>相談したい</option>
+    </select>
+    <div class="two">
+      <div>
+        <label>第1希望</label>
+        <input type="text" name="date1" id="date1" placeholder="カレンダーから選択" readonly>
+      </div>
+      <div>
+        <label>希望時間</label>
+        <select name="time1">
+          <option>8:30</option><option>9:30</option><option>10:30</option><option>11:30</option>
+          <option>13:00</option><option>14:00</option><option>15:00</option><option>16:00</option>
+          <option>17:00</option><option>18:00</option>
+        </select>
+      </div>
+    </div>
+    <div class="two">
+      <div>
+        <label>第2希望（任意）</label>
+        <input type="text" name="date2" id="date2" placeholder="カレンダーから選択" readonly>
+      </div>
+      <div>
+        <label>希望時間</label>
+        <select name="time2">
+          <option>8:30</option><option>9:30</option><option>10:30</option><option>11:30</option>
+          <option>13:00</option><option>14:00</option><option>15:00</option><option>16:00</option>
+          <option>17:00</option><option>18:00</option>
+        </select>
+      </div>
+    </div>
+    <label>備考（任意）</label>
+    <textarea name="memo" rows="3" placeholder="気になることがあればどうぞ"></textarea>
+    <button type="submit">予約リクエストを送る</button>
+    <div class="done" id="doneMsg">ありがとうございます。予約リクエストを受け付けました。<br>お店から確認のお電話をいたします。</div>
+    <p class="form-note">※このフォームは制作サンプルです。実際のご予約はお電話（028-682-6226）でお願いします。</p>
+  </form>
+</section>
+
+<section class="fade">
+  <div class="sec-head">
+    <div class="num">07</div>
+    <h2>店舗情報</h2>
+    <div class="en">Information</div>
+  </div>
+  <table class="info-table">
+    <tr><th>住所</th><td>栃木県さくら市櫻野3403-4</td></tr>
+    <tr><th>電話</th><td><a href="tel:0286826226">028-682-6226</a></td></tr>
+    <tr><th>営業時間</th><td>8:30 — 19:00</td></tr>
+    <tr><th>定休日</th><td>火曜日</td></tr>
+  </table>
+  <a class="map-link" href="https://www.google.com/maps/search/?api=1&amp;query=Hair+Studio+Re%3AmiX+%E3%81%95%E3%81%8F%E3%82%89%E5%B8%82" target="_blank" rel="noopener">Googleマップで見る</a>
+  <div class="map-embed">
+    <iframe src="https://maps.google.com/maps?q=Hair%20Studio%20Re%3AmiX%20%E3%81%95%E3%81%8F%E3%82%89%E5%B8%82%E6%AB%BB%E9%87%8E3403-4&amp;output=embed" loading="lazy" title="Hair Studio Re:miX の地図"></iframe>
+  </div>
+</section>
+
+<footer>
+  <div class="logo">Re:miX</div>
+  <p>© HAIR STUDIO Re:miX — SAKURA, TOCHIGI</p>
+</footer>
+
+<div class="cta-bar">
+  <a class="tel" href="tel:0286826226"><span class="small">RESERVE</span><span class="big">電話で予約する</span></a>
+  <a href="#reservation"><span class="small">WEB FORM</span><span class="big">予約フォームへ</span></a>
+</div>
+
+<script>
+  const io = new IntersectionObserver(es => {
+    es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.fade').forEach(el => io.observe(el));
+</script>
+<script>
+  // 空き状況カレンダー（サンプル表示：火曜定休、それ以外は日付から自動で○△×を割り当て）
+  const today = new Date(); today.setHours(0,0,0,0);
+  function markFor(d) {
+    if (d < today) return ['×', 'ng'];
+    if (d.getDay() === 2) return ['×', 'ng']; // 火曜定休
+    const seed = (d.getFullYear() * 372 + (d.getMonth() + 1) * 31 + d.getDate()) % 10;
+    if (seed <= 4) return ['○', 'ok'];
+    if (seed <= 7) return ['△', 'few'];
+    return ['×', 'ng'];
+  }
+  function buildCal(el, offset) {
+    const base = new Date(today.getFullYear(), today.getMonth() + offset, 1);
+    const y = base.getFullYear(), m = base.getMonth();
+    const first = new Date(y, m, 1), last = new Date(y, m + 1, 0);
+    let html = '<h3>' + y + '年' + (m + 1) + '月</h3><table><tr><th class="sun">日</th><th>月</th><th>火</th><th>水</th><th>木</th><th>金</th><th>土</th></tr><tr>';
+    for (let i = 0; i < first.getDay(); i++) html += '<td></td>';
+    for (let d = 1; d <= last.getDate(); d++) {
+      const dt = new Date(y, m, d);
+      const [mark, cls] = markFor(dt);
+      const closed = dt.getDay() === 2 ? ' closed' : '';
+      const past = dt < today ? ' past' : '';
+      const pick = (cls === 'ok' || cls === 'few') && dt >= today ? ' pickable' : '';
+      const label = y + '年' + (m + 1) + '月' + d + '日（' + '日月火水木金土'[dt.getDay()] + '）';
+      html += '<td class="' + closed.trim() + past + pick + '" data-date="' + label + '"><span class="day">' + d + '</span><span class="mark ' + cls + '">' + mark + '</span></td>';
+      if (dt.getDay() === 6 && d !== last.getDate()) html += '</tr><tr>';
+    }
+    html += '</tr></table>';
+    el.innerHTML = html;
+  }
+  buildCal(document.getElementById('cal1'), 0);
+  buildCal(document.getElementById('cal2'), 1);
+  const d1 = document.getElementById('date1'), d2 = document.getElementById('date2');
+  document.querySelectorAll('.cal td.pickable').forEach(td => {
+    td.addEventListener('click', () => {
+      const v = td.dataset.date;
+      if (!d1.value || d1.value === v) { d1.value = v; }
+      else { d2.value = v; }
+      document.querySelectorAll('.cal td.selected').forEach(s => s.classList.remove('selected'));
+      document.querySelectorAll('.cal td').forEach(s => { if (s.dataset.date === d1.value || s.dataset.date === d2.value) s.classList.add('selected'); });
+    });
+  });
+  document.getElementById('reserveForm').addEventListener('submit', e => {
+    e.preventDefault();
+    document.getElementById('doneMsg').style.display = 'block';
+    document.getElementById('doneMsg').scrollIntoView({ behavior: 'smooth', block: 'center' });
+  });
+</script>
+</body>
+</html>
